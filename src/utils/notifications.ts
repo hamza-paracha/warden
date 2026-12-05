@@ -104,7 +104,7 @@ export class NotificationService {
                     text: payload.message,
                     fields: this.buildFields(payload.details),
                     footer: 'Warden Security Bot',
-                    footer_icon: 'https://github.com/DevDonzo.png',
+                    footer_icon: 'https://github.com/hamza-paracha.png',
                     ts: Math.floor(Date.now() / 1000),
                 },
             ],
@@ -141,7 +141,7 @@ export class NotificationService {
 
         const discordPayload = {
             username: 'Warden',
-            avatar_url: 'https://github.com/DevDonzo.png',
+            avatar_url: 'https://github.com/hamza-paracha.png',
             embeds: [
                 {
                     title: `${emoji} ${payload.title}`,
