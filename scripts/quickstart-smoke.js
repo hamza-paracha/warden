@@ -83,9 +83,9 @@ const npmView = spawnSync('npm', ['view', `${pkg.name}@${pkg.version}`, 'version
 });
 const published = npmView.status === 0 && npmView.stdout.trim() === pkg.version;
 if (!published && !/E404/.test(npmView.stderr)) throw new Error(npmView.stderr);
-for (const [name, text] of [
-    ['website/index.html', homepage],
-    ['README.md', readme],
+for (const [name, text, snippets] of [
+    ['website/index.html', homepage, fromHomepage],
+    ['README.md', readme, fromReadme],
 ]) {
     const labelled = /source-only/i.test(text);
     if (!published)
@@ -96,6 +96,11 @@ for (const [name, text] of [
     else if (labelled)
         console.warn(
             `${pkg.name}@${pkg.version} is on npm; remove the source-only label from ${name}.`
+        );
+    else
+        assert.ok(
+            snippets.includes(`npm install -g ${pkg.name}`),
+            `${name} must show the npm install command.`
         );
 }
 
