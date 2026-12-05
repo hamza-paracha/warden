@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as vm from 'vm';
 
 const script = fs.readFileSync(path.join(__dirname, '../website/script.js'), 'utf8');
+const homepage = fs.readFileSync(path.join(__dirname, '../website/index.html'), 'utf8');
 
 function page(clipboard?: { writeText: jest.Mock }) {
     let click: () => Promise<void> = async () => {};
@@ -47,6 +48,12 @@ function page(clipboard?: { writeText: jest.Mock }) {
 describe('website clipboard', () => {
     beforeEach(() => jest.useFakeTimers());
     afterEach(() => jest.useRealTimers());
+
+    it('advertises the npm install command in the copy control', () => {
+        expect(homepage).toContain(
+            '<code id="install-command">npm install -g @devdonzo/warden</code>'
+        );
+    });
 
     it('copies the displayed command and announces completion', async () => {
         const writeText = jest.fn().mockResolvedValue(undefined);
