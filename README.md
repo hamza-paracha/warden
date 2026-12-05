@@ -90,4 +90,4 @@ npm ci && npm run build && npm test
 
 ## License
 
-ISC © [DevDonzo](https://github.com/DevDonzo)
+ISC © [Hamza Paracha](https://github.com/hamza-paracha)
