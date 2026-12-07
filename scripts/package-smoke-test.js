@@ -17,6 +17,31 @@ try {
     execFileSync('tar', ['-xzf', path.join(temp, packed.filename), '-C', temp]);
     const installed = path.join(temp, 'package');
     fs.symlinkSync(path.join(root, 'node_modules'), path.join(installed, 'node_modules'), 'dir');
+    const mcp = spawnSync(
+        process.execPath,
+        [
+            '-e',
+            [
+                "const { startMcpServer } = require('./dist/mcp/server');",
+                "const { logger } = require('./dist/utils/logger');",
+                "startMcpServer('test');",
+                "logger.info('packaged MCP diagnostic');",
+                "console.info('packaged console diagnostic');",
+            ].join('\n'),
+        ],
+        {
+            cwd: installed,
+            encoding: 'utf8',
+            input: '{"jsonrpc":"2.0","id":1,"method":"ping"}\n',
+            timeout: 30000,
+        }
+    );
+    assert.equal(mcp.status, 0, mcp.error || mcp.stderr);
+    assert.deepEqual(mcp.stdout.trim().split('\n').map(JSON.parse), [
+        { jsonrpc: '2.0', id: 1, result: {} },
+    ]);
+    assert.match(mcp.stderr, /packaged MCP diagnostic/);
+    assert.match(mcp.stderr, /packaged console diagnostic/);
     const bin = path.join(temp, 'bin');
     const project = path.join(temp, 'target project');
     fs.mkdirSync(bin);
