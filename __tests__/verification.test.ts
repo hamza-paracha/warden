@@ -547,6 +547,31 @@ describe('reviewer summary', () => {
         expect(md).toContain('behavior review of newly installed releases did not run');
     });
 
+    it('treats an empty lockfile fingerprint as unavailable in reviewer Markdown', () => {
+        const render = (lockfileSha256?: string) =>
+            formatVerificationMarkdown({
+                schemaVersion: 1,
+                startedAt: '2026-11-24T00:00:00.000Z',
+                status: 'incomplete',
+                exitCode: 3,
+                reasons: ['Lockfile fingerprint unavailable.'],
+                runner: 'docker',
+                scanner: { name: 'npm-audit', command: [] },
+                targets: [advisory],
+                revisions: {
+                    base: { sha: 'base-sha', lockfileSha256: 'a'.repeat(64) },
+                    head: {
+                        sha: 'candidate-sha',
+                        ...(lockfileSha256 === undefined ? {} : { lockfileSha256 }),
+                    },
+                },
+                checks: {},
+            });
+        const missing = render();
+        expect(missing).toContain('- Candidate: `candidate-sha`');
+        expect(render('')).toBe(missing);
+    });
+
     it('explains failures and escapes table cells', () => {
         const md = formatVerificationMarkdown({
             schemaVersion: 1,

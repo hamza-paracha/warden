@@ -61,7 +61,7 @@ The attraction is fewer manual verification steps across tools. Do not claim sup
 
 ## First milestone
 
-The bounded implementation follows [SPEC 003](SPEC/003-dependency-verification.md); see [the usage guide](VERIFICATION.md). Support one npm repository, one configured test command, two immutable Git revisions, and an explicit target advisory. Produce JSON and Markdown evidence. Keep patch generation and automatic merging outside this first milestone.
+See [the verification guide](VERIFICATION.md) for the bounded implementation. Support one npm repository, one configured test command, two immutable Git revisions, and an explicit target advisory. Produce JSON and Markdown evidence. Keep patch generation and automatic merging outside this first milestone.
 
 Do not add a dashboard, model orchestration, more agent personas, broad code-vulnerability detection, reachability claims, or a language rewrite for this experiment. Existing DAST support remains available but is outside this focus.
 
