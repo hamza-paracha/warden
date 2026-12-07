@@ -8,15 +8,8 @@ their proposed features already exist.
 
 ## 1. Establish confidence in patch verification
 
-- Run the live dependency-patch smoke check with both host and Docker runners
-  before publishing a release. CI defines this check; offline unit tests
-  do not establish that it passed on a particular release.
 - Publish a small, reproducible before/after example with its advisory, commit
   identities, test results, and evidence bundle.
-- Keep missing scans, missing tests, unsupported projects, and unavailable runners
-  incomplete rather than passing. Maintain the verifier's dedicated coverage gate.
-- npm publication of v1.10.0 remains pending; npm latest is v1.8.0. Keep source
-  availability distinct from npm availability until publication succeeds.
 
 ## 2. Test the remediation path more deeply
 

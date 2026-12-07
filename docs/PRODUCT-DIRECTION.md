@@ -48,17 +48,6 @@ A portable, inspectable record that brings together:
 
 The attraction is fewer manual verification steps across tools. Do not claim superior vulnerability detection: the underlying scanners supply the findings. No LLM subscription should be needed for the initial npm workflow; registry/advisory network access is still required.
 
-## What exists today
-
-- npm-audit, pip-audit, and Snyk scanner adapters.
-- Baseline snapshots and comparisons for new/resolved/worsened findings.
-- Severity/posture policy gates and an explicit remediation approval flag.
-- JSON, Markdown, HTML, and SARIF reports.
-- Dependency-update fixers with test execution and Git/PR integration.
-- Bounded process execution and atomic artifact writes.
-
-Relevant implementation: `src/utils/baseline.ts`, `src/utils/policy.ts`, `src/utils/reports.ts`, `src/services/process.ts`, `src/agents/engineer/fixer.ts`, and `src/workflows/sast-workflow.ts`.
-
 ## Boundaries and gaps before broader adoption
 
 - The initial `warden verify` command now checks committed single-package npm changes and writes evidence. Python, monorepos, and private registry authentication remain outside scope.
